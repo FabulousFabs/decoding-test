@@ -1,0 +1,12 @@
+name: "adamw"
+
+lr: 1e-4              # learning rate
+weight_decay: 1e-2    # weight decay
+beta1: 0.9            # beta1
+beta2: 0.999          # beta2
+
+lr_scheduler:
+  name: "cosine"      # what kind of scheduler?
+  disable: false      # should we disable the scheduler?
+  eta_min: 0.0        # learning rate to decay to
+  eta_epochs: 50      # number of epochs to decay over

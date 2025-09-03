@@ -1,0 +1,73 @@
+# GENERAL
+name: "main"            # name of the experiment
+seed: 2025              # random seed to use
+enable: true            # should we perform a full training run?
+
+# BRANCHES
+static:
+  scale: 1.0            # how much weight should we give this branch's loss?
+  mask_subjects: false
+  loss: 
+    name: "clip"     # what loss to use for static?
+    learn: true
+    t_prime: 1.0
+    bias:
+    mask_by_sim: false
+    weighted: false
+dynamic:
+  scale: 0.0            # how much weight should we give this branch's loss?
+  mask_subjects: true
+  loss:
+    name: "clip"     # what loss to use for dynamic?
+    learn: true
+    t_prime: 1.0
+    bias:
+    mask_by_sim: true
+    weighted: false
+trans:
+  scale: 0.0            # how much weight should we give this branch's loss?
+  loss:
+    name: "pairwisemse"
+
+# DATA SPLIT
+share_valid: 0.1        # share of hashed sentences to use as validation data
+share_test: 0.1         # share of hashed sentences to use as test data
+
+# STOPPING
+epochs: 50              # maximum number of epochs
+patience: 10            # maximum number of epochs to run without improvement before early stopping
+validate:
+  name: "zero_shot"
+  metric: "accuracy"
+  top_k: 10
+  top_v: 0
+
+# BATCHES
+batch_sampler: sentence # which sampler to use?
+batch_all_gather: false # for ddp, do we gather model outputs across GPUs? note: incompatible with batch_sampler=sentence; this effectively increases batch size to batch_size*world_size
+batch_accumulate: 1     # how many batches should we accumulate before gradient updates?
+batch_grad_norm: 0.0    # should we clip gradient norms?
+batch_workers: 2        # how many workers should we use for dataloaders?
+batch_prefetch: 2       # prefetch factor for dataloaders
+
+# CHECKPOINTS
+checkpoints:
+  enable: false         # should we save model checkpoints?
+
+# DDP
+dist_backend: "nccl"    # URL for distributed training
+dist_url: "env://"      # backend to use for ddp
+
+# SAMPLERS
+# NOTE: because we want to use batch_all_gather=True, all batch_size values will effectively be world_size*batch_size.
+sentence:
+  batch_size: 64            # batch size in number of sentences
+  batch_in_sentences: false # do we mean N sentences per batch? (leads to variable batch sizes)
+
+word:
+  batch_size: 512       # batch size in number of words
+
+bundle:
+  batch_W: 32           # number of words (batch_size = batch_W * batch_S * batch_K)
+  batch_S: 4            # number of subjects per word
+  batch_K: 4            # number of repetitions per subject per word

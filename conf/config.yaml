@@ -1,0 +1,26 @@
+# setup hydra
+hydra:
+    run:
+        dir: .
+    job:
+        chdir: false
+
+# setup some defaults
+defaults:
+    - _self_
+    - model: conv
+    - embedding: t5full
+    - optimizer: adamw
+    - train: default
+    - test: default
+    - data: meg-masc
+
+# logging related parameters
+verbose: true
+show_args: false
+show_param_stats: false
+show_word_stats: false
+
+# experiment parameters
+experiment: "default"
+device:

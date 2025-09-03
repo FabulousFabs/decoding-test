@@ -1,0 +1,72 @@
+name: "conv"
+
+pretrained:
+  path: 
+  weights_only: true
+
+compile:
+  enable: false
+  mode: "reduce-overhead"
+
+dropout: 0.2
+activation: "gelu"
+
+spatial_attn:
+  enable: true
+  dim: 270
+  pos_dim: 2048
+  margin: 0.2
+  per_subject: false
+  dropout: 0.0
+
+linear:
+  enable: true
+  dim: 270
+  depth: 1
+  nonlinearity: false
+
+subject_proj:
+  enable: true
+
+conv_blocks:
+  enable: true
+  depth: 5
+  dim: 320
+  kernel_size: 3
+  scale: false
+  norm:
+    enable: true
+    by: "batch"
+  dropout: ${model.dropout}
+
+conv_head:
+  enable: true
+  dim: 640
+
+static:
+  conv_transpose:
+    kernel_size: 1
+    stride: 1
+    padding: 0
+  attention:
+    dropout: ${model.dropout}
+
+dynamic:
+  conv_transpose:
+    per_subject: false
+    rank: 32
+  attention:
+    per_subject: false
+    dropout: ${model.dropout}
+  gate:
+    enable: true
+
+subject_mlp:
+  depth: 2
+  hidden: 128
+  dropout: ${model.dropout}
+
+translation:
+  layer: "subject_mlp"
+  gate:
+    enable: true

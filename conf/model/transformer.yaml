@@ -1,0 +1,14 @@
+defaults:
+  - conv
+
+name: "transformer"
+
+transformer:
+  dim: 
+  use_abs_pos_emb: false
+  max_seq_len: 128
+  depth: 16
+  heads: 16
+  rotary_pos_emb: true
+  attn_dropout: 0.1
+  attn_flash: true

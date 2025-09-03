@@ -1,0 +1,13 @@
+dataset: "meg-masc"                # dataset name
+path: "./data/meg-masc/"           # dataset path
+coords: "${data.path}/coords.npy"  # path to coordinate definition
+preload_cpu: true                  # should we preload all data on CPU?
+sample_n_subjects:                 # if not empty, subsample n subjects only
+
+scalers:
+  apply_meg: true                  # should MEG scalers be applied?
+  clip_meg: true                   # should MEG data be clamped to [-5, 5]?
+
+  apply_emb: false                 # should embedding scalers be applied?
+  clip_emb: false                  # should embedding data be clmaped to [-5, 5]?
+  norm_emb: false                  # should embeddings be L2-normed right off the bat?
